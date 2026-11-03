@@ -1,10 +1,10 @@
 return {
   {
     "nvim-flutter/flutter-tools.nvim",
-    lazy = false,
+    -- Load before BufEnter so Flutter's own first-buffer setup still runs.
+    event = { "BufReadPre *.dart", "BufNewFile *.dart", "BufReadPre pubspec.yaml", "BufNewFile pubspec.yaml" },
     dependencies = {
       "nvim-lua/plenary.nvim",
-      "stevearc/dressing.nvim", -- optional for vim.ui.select
     },
     config = true,
   },

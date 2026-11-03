@@ -1,5 +1,6 @@
 return {
   "nickjvandyke/opencode.nvim",
+  event = "VeryLazy",
   dependencies = {
     {
       ---@module "snacks"

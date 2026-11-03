@@ -24,6 +24,8 @@ require("lazy").setup({
     version = false,
   },
   install = { colorscheme = { "catppuccin-latte", "habamax" } },
+  -- None of the configured plugins need LuaRocks.
+  rocks = { enabled = false },
   checker = {
     enabled = true,
     notify = false,

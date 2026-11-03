@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<delegatemap>
+  <!--Use Homebrew Ghostscript instead of the gs Git Stack shortcut.-->
+  <delegate decode="ps:alpha" stealth="True" command="'/opt/homebrew/bin/gs' -sstdout=%%stderr -dQUIET -dSAFER -dBATCH -dNOPAUSE -dNOPROMPT -dMaxBitmap=500000000 -dAlignToPixels=0 -dGridFitTT=2 '-sDEVICE=png16malpha' -dTextAlphaBits=%u -dGraphicsAlphaBits=%u '-r%s' %s '-sOutputFile=%s' '-f%s' '-f%s'" />
+  <delegate decode="ps:cmyk" stealth="True" command="'/opt/homebrew/bin/gs' -sstdout=%%stderr -dQUIET -dSAFER -dBATCH -dNOPAUSE -dNOPROMPT -dMaxBitmap=500000000 -dAlignToPixels=0 -dGridFitTT=2 '-sDEVICE=pamcmyk32' -dTextAlphaBits=%u -dGraphicsAlphaBits=%u '-r%s' %s '-sOutputFile=%s' '-f%s' '-f%s'" />
+  <delegate decode="ps:color" stealth="True" command="'/opt/homebrew/bin/gs' -sstdout=%%stderr -dQUIET -dSAFER -dBATCH -dNOPAUSE -dNOPROMPT -dMaxBitmap=500000000 -dAlignToPixels=0 -dGridFitTT=2 '-sDEVICE=png16m' -dTextAlphaBits=%u -dGraphicsAlphaBits=%u '-r%s' %s '-sOutputFile=%s' '-f%s' '-f%s'" />
+  <delegate decode="ps:mono" stealth="True" command="'/opt/homebrew/bin/gs' -sstdout=%%stderr -dQUIET -dSAFER -dBATCH -dNOPAUSE -dNOPROMPT -dMaxBitmap=500000000 -dAlignToPixels=0 -dGridFitTT=2 '-sDEVICE=pbmraw' -dTextAlphaBits=%u -dGraphicsAlphaBits=%u '-r%s' %s '-sOutputFile=%s' '-f%s' '-f%s'" />
+</delegatemap>

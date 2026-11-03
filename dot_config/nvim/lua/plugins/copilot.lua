@@ -2,6 +2,7 @@ return {
   "zbirenbaum/copilot.lua",
   cmd = "Copilot",
   event = "InsertEnter",
+  dependencies = { "copilotlsp-nvim/copilot-lsp" },
   opts = {
     nes = {
       enabled = true,

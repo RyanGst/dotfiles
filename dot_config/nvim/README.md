@@ -28,13 +28,13 @@ with the spec that owns them.
 | --- | --- |
 | appearance and navigation | `colorscheme.lua`, `smear_cursor.lua`, `snacks.lua`, `vim-tmux.lua` |
 | AI | `claudecode.lua`, `copilot.lua`, `copilot-lsp.lua`, `opencode.lua` |
-| languages and tooling | `clangd.lua`, `flutter.lua`, `treesitter.lua`, `vtsls.lua`, `markdown.lua`, `sniprun.lua` |
+| languages and tooling | `clangd.lua`, `flutter.lua`, `treesitter.lua`, `vtsls.lua`, `markdown.lua` |
 | data and remote work | `dadbod.lua`, `remote-nvim.lua` |
 | media | `img-clip.lua` |
 
 LazyVim extras cover other languages, including Elixir and SQL. Check
 `lazyvim.json` before adding a plugin spec for something LazyVim already owns.
-As of 2026-09-22, the live config has `markdown.lua` and `sniprun.lua` while
+As of 2026-09-22, the live config has `markdown.lua` while
 chezmoi has `bufferline.lua` and `obsidian.lua`. The TypeScript extra and server
 settings also differ. These are existing choices, so review `chezmoi diff`
 before a broad apply.
@@ -53,10 +53,19 @@ The theme spans three settings: `background = "light"` in `options.lua`, the
 Catppuccin Latte options in `colorscheme.lua`, and LazyVim's startup
 colorscheme in `lazy.lua`. Keep those aligned when changing themes.
 
-`treesitter.lua` owns the Treesitter branch, load event, parsers, and text
-objects. `dadbod.lua` owns the `masters` DuckDB connection; its adapter handles
+`treesitter.lua` extends LazyVim's Treesitter `main` setup with parsers and text
+objects. `gnn` starts Flash incremental selection; use `Ctrl-Space` to expand
+and `Backspace` to shrink. The legacy `grn`/`grm`/`grc` selection mappings are
+no longer used. `options.lua` selects the native TypeScript `tsc` LSP through
+LazyVim's server selector. `dadbod.lua` owns the DuckDB connections; its adapter handles
 DuckDB 1.5 table discovery. SQL query usage and recovery steps are in the
 Obsidian note `Reference/neovim-sql-dadbod-duckdb.md` in `my-void`.
+
+Snacks image previews use ImageMagick, Ghostscript, Tectonic, and Mermaid CLI.
+The local `imagemagick/delegates.xml` points PDF rendering at Homebrew's
+Ghostscript because the shell's `gs` shortcut runs Git Stack. Mermaid reuses
+installed Chrome unless `PUPPETEER_EXECUTABLE_PATH` is already set. Inline
+images require a terminal with Kitty graphics support, such as Ghostty.
 
 ## Quick checks
 

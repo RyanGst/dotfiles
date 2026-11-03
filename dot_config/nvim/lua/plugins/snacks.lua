@@ -3,6 +3,19 @@
 return {
   {
     "snacks.nvim",
+    init = function()
+      -- The shell's gs shortcut is Git Stack; PDF conversion needs Ghostscript.
+      if vim.fn.executable("/opt/homebrew/bin/gs") == 1 then
+        local path = vim.fn.stdpath("config") .. "/imagemagick"
+        local existing = vim.env.MAGICK_CONFIGURE_PATH
+        vim.env.MAGICK_CONFIGURE_PATH = path .. (existing and ":" .. existing or "")
+      end
+      -- Reuse installed Chrome for Mermaid instead of downloading another browser.
+      local chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+      if not vim.env.PUPPETEER_EXECUTABLE_PATH and vim.fn.executable(chrome) == 1 then
+        vim.env.PUPPETEER_EXECUTABLE_PATH = chrome
+      end
+    end,
     ---@type snacks.Config
     opts = {
       dashboard = {
@@ -12,7 +25,7 @@ return {
       },
       statuscolumn = { folds = { open = false } },
       notifier = { sort = { "added" } },
-      scroll = { debug = false },
+      scroll = { enabled = false },
       image = {
         force = false,
         enabled = true,
@@ -21,12 +34,14 @@ return {
         doc = { inline = true, float = true },
       },
       picker = {
+        -- LazyVim's fzf extra owns vim.ui.select.
+        ui_select = false,
         previewers = {
           diff = { builtin = false },
           git = { builtin = false },
         },
         hidden = true,
-        ignored = true,
+        ignored = false,
         exclude = { "node_modules", "vendor" },
         sources = {
           explorer = {
@@ -84,6 +99,7 @@ return {
         },
       },
       indent = {
+        animate = { enabled = false },
         chunk = { enabled = true },
       },
     },

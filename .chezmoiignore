@@ -1,5 +1,25 @@
+# Repo-only files: documentation and package lists, not dotfiles.
+README.md
+Brewfile
+Brewfile.optional
+
 # WeeChat writes timestamped theme backups automatically; don't track them.
 .config/weechat/themes/backup-*.theme
 
 # Per-machine IRC client cert + private key (SASL EXTERNAL); never sync.
 .config/weechat/certs
+
+# Oh My Zsh is an `exact` external; keep its runtime cache out of chezmoi's way.
+.oh-my-zsh/cache/**
+
+# tmux plugins are cloned by tpm (run_onchange_after_30-tmux-plugins.sh.tmpl).
+# Only tpm itself is managed, as an external.
+.tmux/plugins/*
+!.tmux/plugins/tpm
+
+# Machine state and caches that `chezmoi add` would otherwise pick up.
+**/.DS_Store
+.config/nvim/.git
+.config/nvim/.repro
+.config/nvim/.impeccable
+.config/lazygit/state.yml

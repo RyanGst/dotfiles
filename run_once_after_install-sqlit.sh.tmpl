@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
+{{ if eq .chezmoi.os "darwin" -}}
+[ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
+{{ end -}}
+export PATH="$HOME/.local/bin:$PATH"
+
+if ! command -v uv >/dev/null 2>&1; then
+  echo "uv is not installed; skipping sqlit-tui." >&2
+  exit 0
+fi
 
 uv tool install --with duckdb sqlit-tui

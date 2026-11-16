@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Clones the plugins listed in ~/.tmux.conf with tpm (tpm itself is a chezmoi
+# external). Re-runs whenever .tmux.conf changes.
+# tmux.conf hash: {{ include "dot_tmux.conf" | sha256sum }}
+set -euo pipefail
+{{ if eq .chezmoi.os "darwin" -}}
+[ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
+{{ end -}}
+
+tpm="$HOME/.tmux/plugins/tpm"
+if ! command -v tmux >/dev/null 2>&1 || [ ! -x "$tpm/bin/install_plugins" ]; then
+  echo "tmux or tpm is missing; skipping tmux plugin install." >&2
+  exit 0
+fi
+
+# tpm reads this from the tmux server; set it so the install works with no server running.
+export TMUX_PLUGIN_MANAGER_PATH="$HOME/.tmux/plugins/"
+"$tpm/bin/install_plugins"

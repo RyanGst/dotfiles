@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# First-time Neovim setup: install every plugin at the commit pinned in
+# lazy-lock.json so the first interactive launch is ready to use.
+# Skipped on machines that already have plugins, where a restore could
+# downgrade them.
+set -euo pipefail
+{{ if eq .chezmoi.os "darwin" -}}
+[ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
+{{ end -}}
+export PATH="$HOME/.local/bin:$PATH"
+
+if ! command -v nvim >/dev/null 2>&1; then
+  echo "nvim is not installed; skipping plugin bootstrap." >&2
+  exit 0
+fi
+
+if [ -d "${XDG_DATA_HOME:-$HOME/.local/share}/nvim/lazy/LazyVim" ]; then
+  exit 0
+fi
+
+source_lock={{ joinPath .chezmoi.sourceDir "dot_config/nvim/lazy-lock.json" | quote }}
+live_lock="${XDG_CONFIG_HOME:-$HOME/.config}/nvim/lazy-lock.json"
+
+echo "Installing Neovim plugins from lazy-lock.json (a few minutes on first run)..."
+
+# Pass 1 clones everything. Plugins that only resolve once LazyVim is on disk
+# land on their latest commit, and lazy.nvim then rewrites the lockfile to match.
+nvim --headless "+Lazy! install" +qa
+
+# Pass 2 puts the tracked lockfile back and checks every plugin out at it.
+cp "$source_lock" "$live_lock"
+nvim --headless "+Lazy! restore" +qa

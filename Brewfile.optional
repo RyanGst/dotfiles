@@ -1,0 +1,23 @@
+# Tools the dotfiles reference but do not need. .zshrc guards every one of
+# these, so nothing breaks when they are absent. Install what a machine needs:
+#
+#   brew bundle --file="$(chezmoi source-path)/Brewfile.optional"
+
+# --- Neovim extras -------------------------------------------------------
+brew "imagemagick"     # snacks.nvim image previews
+brew "ghostscript"     # PDF previews (nvim/imagemagick/delegates.xml)
+brew "tectonic"        # LaTeX math previews
+brew "mermaid-cli"     # Mermaid diagram previews
+brew "pngpaste"        # img-clip.nvim clipboard paste
+brew "duckdb"          # vim-dadbod DuckDB connection
+
+# --- languages and CLIs on PATH in .zshrc --------------------------------
+brew "deno"
+brew "pnpm"
+brew "zig"
+brew "zls"
+brew "awscli"          # the `aws` wrapper in .zshrc tracks the active SSO profile
+
+# --- apps ----------------------------------------------------------------
+cask "docker-desktop"  # lazydocker, Docker CLI completions
+cask "intellij-idea"   # git mergetool `idea`, .ideavimrc

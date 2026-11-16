@@ -1,0 +1,14 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# Installs everything in Brewfile. chezmoi re-runs this whenever Brewfile changes.
+# Brewfile hash: {{ include "Brewfile" | sha256sum }}
+set -euo pipefail
+
+if [ ! -x /opt/homebrew/bin/brew ]; then
+  echo "Homebrew is not installed. Install it from https://brew.sh, then run 'chezmoi apply' again." >&2
+  exit 1
+fi
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+HOMEBREW_NO_ENV_HINTS=1 brew bundle --file={{ joinPath .chezmoi.sourceDir "Brewfile" | quote }}
+{{- end }}

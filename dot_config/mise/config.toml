@@ -1,7 +1,13 @@
 [tools]
 bun = "latest"
+claude = "latest"
+codex = "latest"
+gh = "latest"
 node = "22"
+"pipx:esptool" = "latest"
+python = "3.14"
 usage = "latest"
+uv = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
